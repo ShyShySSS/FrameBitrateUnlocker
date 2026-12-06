@@ -11,6 +11,10 @@ A simple Windows utility for unlocking the bitrate ceiling of SteamVR's Steam Li
 
 ## Comparison
 
+**Test Environment:**
+- **Hardware**: AMD Ryzen 7 9800X3D + NVIDIA GeForce RTX 5080
+- **SteamVR Settings**: 3036 × 3036 (150% Resolution) @ 120Hz
+
 <img width="897" height="439" alt="Comp" src="https://github.com/user-attachments/assets/3fc19377-456e-45ed-901f-b54c1743412a" />
 
 | Before (Default 250Mbps) | After (Patched 1Gbps) |

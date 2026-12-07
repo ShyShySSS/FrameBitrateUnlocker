@@ -3,7 +3,7 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 
-namespace FrameDriverRateModifier
+namespace FrameBitrateUnlocker
 {
     public partial class MainForm : Form
     {

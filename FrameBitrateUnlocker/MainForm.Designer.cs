@@ -1,4 +1,4 @@
-﻿namespace FrameDriverRateModifier
+﻿namespace FrameBitrateUnlocker
 {
     partial class MainForm
     {
@@ -59,15 +59,15 @@
             this.lblDllPath.AutoSize = true;
             this.lblDllPath.Location = new System.Drawing.Point(16, 14);
             this.lblDllPath.Name = "lblDllPath";
-            this.lblDllPath.Size = new System.Drawing.Size(128, 17);
+            this.lblDllPath.Size = new System.Drawing.Size(145, 25);
             this.lblDllPath.TabIndex = 0;
-            this.lblDllPath.Text = "driver_vrlink.dll Path:";
+            this.lblDllPath.Text = "Driver DLL Path:";
             // 
             // txtDllPath
             // 
             this.txtDllPath.Location = new System.Drawing.Point(16, 36);
             this.txtDllPath.Name = "txtDllPath";
-            this.txtDllPath.Size = new System.Drawing.Size(418, 25);
+            this.txtDllPath.Size = new System.Drawing.Size(418, 33);
             this.txtDllPath.TabIndex = 1;
             this.txtDllPath.TextChanged += new System.EventHandler(this.TxtDllPath_TextChanged);
             // 
@@ -117,7 +117,7 @@
             this.rb500M.AutoSize = true;
             this.rb500M.Location = new System.Drawing.Point(20, 28);
             this.rb500M.Name = "rb500M";
-            this.rb500M.Size = new System.Drawing.Size(128, 21);
+            this.rb500M.Size = new System.Drawing.Size(187, 29);
             this.rb500M.TabIndex = 0;
             this.rb500M.Text = "500 Mbps (Stable)";
             this.rb500M.UseVisualStyleBackColor = true;
@@ -128,7 +128,7 @@
             this.rb1G.Checked = true;
             this.rb1G.Location = new System.Drawing.Point(165, 28);
             this.rb1G.Name = "rb1G";
-            this.rb1G.Size = new System.Drawing.Size(222, 21);
+            this.rb1G.Size = new System.Drawing.Size(338, 29);
             this.rb1G.TabIndex = 1;
             this.rb1G.TabStop = true;
             this.rb1G.Text = "1 Gbps (1000 Mbps, Recommended)";
@@ -139,7 +139,7 @@
             this.rb2G.AutoSize = true;
             this.rb2G.Location = new System.Drawing.Point(415, 28);
             this.rb2G.Name = "rb2G";
-            this.rb2G.Size = new System.Drawing.Size(145, 21);
+            this.rb2G.Size = new System.Drawing.Size(222, 29);
             this.rb2G.TabIndex = 2;
             this.rb2G.Text = "2 Gbps (Experimental)";
             this.rb2G.UseVisualStyleBackColor = true;
@@ -149,15 +149,15 @@
             this.lblSettingsPath.AutoSize = true;
             this.lblSettingsPath.Location = new System.Drawing.Point(16, 174);
             this.lblSettingsPath.Name = "lblSettingsPath";
-            this.lblSettingsPath.Size = new System.Drawing.Size(141, 17);
+            this.lblSettingsPath.Size = new System.Drawing.Size(196, 25);
             this.lblSettingsPath.TabIndex = 6;
-            this.lblSettingsPath.Text = "steamvr.vrsettings Path:";
+            this.lblSettingsPath.Text = "SteamVR Setting Path:";
             // 
             // txtSettingsPath
             // 
             this.txtSettingsPath.Location = new System.Drawing.Point(16, 196);
             this.txtSettingsPath.Name = "txtSettingsPath";
-            this.txtSettingsPath.Size = new System.Drawing.Size(500, 25);
+            this.txtSettingsPath.Size = new System.Drawing.Size(500, 33);
             this.txtSettingsPath.TabIndex = 7;
             this.txtSettingsPath.TextChanged += new System.EventHandler(this.TxtSettingsPath_TextChanged);
             // 
@@ -191,7 +191,7 @@
             this.grpSettingsOptions.Size = new System.Drawing.Size(592, 90);
             this.grpSettingsOptions.TabIndex = 10;
             this.grpSettingsOptions.TabStop = false;
-            this.grpSettingsOptions.Text = "targetBandwidth in steamvr.vrsettings";
+            this.grpSettingsOptions.Text = "TargetBandwidth in vr setting";
             // 
             // chkPatchSettings
             // 
@@ -200,7 +200,7 @@
             this.chkPatchSettings.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkPatchSettings.Location = new System.Drawing.Point(16, 24);
             this.chkPatchSettings.Name = "chkPatchSettings";
-            this.chkPatchSettings.Size = new System.Drawing.Size(293, 21);
+            this.chkPatchSettings.Size = new System.Drawing.Size(436, 29);
             this.chkPatchSettings.TabIndex = 0;
             this.chkPatchSettings.Text = "Update steamvr.vrsettings when applying patch";
             this.chkPatchSettings.UseVisualStyleBackColor = true;
@@ -212,7 +212,7 @@
             this.rbBandwidthAuto.Checked = true;
             this.rbBandwidthAuto.Location = new System.Drawing.Point(20, 54);
             this.rbBandwidthAuto.Name = "rbBandwidthAuto";
-            this.rbBandwidthAuto.Size = new System.Drawing.Size(262, 21);
+            this.rbBandwidthAuto.Size = new System.Drawing.Size(380, 29);
             this.rbBandwidthAuto.TabIndex = 1;
             this.rbBandwidthAuto.TabStop = true;
             this.rbBandwidthAuto.Text = "Set to Auto (Remove key, Recommended)";
@@ -223,7 +223,7 @@
             this.rbBandwidth1000.AutoSize = true;
             this.rbBandwidth1000.Location = new System.Drawing.Point(305, 54);
             this.rbBandwidth1000.Name = "rbBandwidth1000";
-            this.rbBandwidth1000.Size = new System.Drawing.Size(87, 21);
+            this.rbBandwidth1000.Size = new System.Drawing.Size(130, 29);
             this.rbBandwidth1000.TabIndex = 2;
             this.rbBandwidth1000.Text = "Set to 1000";
             this.rbBandwidth1000.UseVisualStyleBackColor = true;
@@ -233,7 +233,7 @@
             this.rbBandwidthMatchDll.AutoSize = true;
             this.rbBandwidthMatchDll.Location = new System.Drawing.Point(415, 54);
             this.rbBandwidthMatchDll.Name = "rbBandwidthMatchDll";
-            this.rbBandwidthMatchDll.Size = new System.Drawing.Size(113, 21);
+            this.rbBandwidthMatchDll.Size = new System.Drawing.Size(168, 29);
             this.rbBandwidthMatchDll.TabIndex = 3;
             this.rbBandwidthMatchDll.Text = "Match DLL Rate";
             this.rbBandwidthMatchDll.UseVisualStyleBackColor = true;
@@ -245,7 +245,7 @@
             this.chkAutoBackup.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkAutoBackup.Location = new System.Drawing.Point(16, 358);
             this.chkAutoBackup.Name = "chkAutoBackup";
-            this.chkAutoBackup.Size = new System.Drawing.Size(447, 21);
+            this.chkAutoBackup.Size = new System.Drawing.Size(677, 29);
             this.chkAutoBackup.TabIndex = 11;
             this.chkAutoBackup.Text = "Create original backup (.bak) before patching (skips if backup already exists)";
             this.chkAutoBackup.UseVisualStyleBackColor = true;
@@ -286,6 +286,7 @@
             // 
             // MainForm
             // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(624, 571);
             this.Controls.Add(this.lblDllPath);
@@ -308,13 +309,14 @@
             this.MaximizeBox = false;
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Frame Driver Rate Modifier";
+            this.Text = "Frame Bitrate Unlocker";
             this.grpDllOptions.ResumeLayout(false);
             this.grpDllOptions.PerformLayout();
             this.grpSettingsOptions.ResumeLayout(false);
             this.grpSettingsOptions.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion

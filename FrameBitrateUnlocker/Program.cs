@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 
-namespace FrameDriverRateModifier
+namespace FrameBitrateUnlocker
 {
     internal static class Program
     {

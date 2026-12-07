@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{24F8B1F3-9F5A-4C1B-B606-914F02831E4A}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>FrameDriverRateModifier</RootNamespace>
-    <AssemblyName>FrameDriverRateModifier</AssemblyName>
+    <RootNamespace>FrameBitrateUnlocker</RootNamespace>
+    <AssemblyName>FrameBitrateUnlocker</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -67,6 +67,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

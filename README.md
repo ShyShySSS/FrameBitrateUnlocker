@@ -2,10 +2,12 @@
 
 A simple Windows utility for unlocking the bitrate ceiling of SteamVR's Steam Link.
 
+<img width="375" alt="image" src="https://github.com/user-attachments/assets/6136e383-ac04-47d6-ae1c-4e915ff01b9f" />
+
 ## Features
 
 - **Auto-Detection**: Automatically locates `driver_vrlink.dll` (including custom Steam Library folders) and `steamvr.vrsettings`.
-- **Bitrate Ceiling Patching**: Patches both Dongle and Steam Link overall bitrate limits to **500 Mbps**, **1 Gbps**, or **2 Gbps**.
+- **Bitrate Ceiling Patching**: Patche Steam Link driver overall bitrate limits to **500 Mbps**, **1 Gbps**, or **2 Gbps**.
 - **Settings Synchronization**: Updates `targetBandwidth` in `steamvr.vrsettings`—supports setting it to **Auto** (removes manual cap), **1000**, or matching the selected DLL bitrate.
 - **Safe Backup & Restore**: Automatically creates `.bak` backups before modifying files (without overwriting existing originals) and supports one-click restoration.
 
@@ -13,7 +15,8 @@ A simple Windows utility for unlocking the bitrate ceiling of SteamVR's Steam Li
 
 **Test Environment:**
 - **Hardware**: AMD Ryzen 7 9800X3D + NVIDIA GeForce RTX 5080
-- **SteamVR Settings**: 3036 × 3036 (150% Resolution) @ 120Hz
+- **SteamVR Version** : 2.19.6
+- **SteamVR Resolution Settings**: 3036 × 3036 (150% Resolution) @ 120Hz
 
 <img width="897" height="439" alt="Comp" src="https://github.com/user-attachments/assets/72b794a7-ad49-4b9b-b4e0-32a5e5662e0f" />
 
@@ -44,3 +47,7 @@ A simple Windows utility for unlocking the bitrate ceiling of SteamVR's Steam Li
 
 - This tool modifies binary files belonging to SteamVR. Use at your own risk.
 - Future SteamVR updates may overwrite `driver_vrlink.dll` or change its internal byte pattern, requiring you to re-apply the patch.
+
+- ## Credits
+
+- Reference: [Steam Frame Dongle Bandwidth Limit Increase](https://www.reddit.com/r/SteamFrame/comments/1yaqcta/steam_frame_dongle_bandwidth_limit_increase/) 

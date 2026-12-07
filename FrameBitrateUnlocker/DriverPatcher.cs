@@ -196,7 +196,7 @@ namespace FrameBitrateUnlocker
                 return new DllInspectResult
                 {
                     Success = false,
-                    Message = "DLL Status: File not found."
+                    Message = LanguageManager.Get("DllStatusNotFound")
                 };
             }
 
@@ -210,7 +210,7 @@ namespace FrameBitrateUnlocker
                     return new DllInspectResult
                     {
                         Success = false,
-                        Message = "DLL Status: Pattern not found (incompatible SteamVR version)."
+                        Message = LanguageManager.Get("DllStatusPatternNotFound")
                     };
                 }
 
@@ -223,7 +223,7 @@ namespace FrameBitrateUnlocker
                     DongleLimitMbps = dongleLimit,
                     OverallLimitMbps = overallLimit,
                     Offset = offset,
-                    Message = $"DLL Values: Dongle = {dongleLimit:0} Mbps | Overall = {overallLimit:0} Mbps (Offset: 0x{offset:X8})"
+                    Message = LanguageManager.Get("DllStatusValues", dongleLimit, overallLimit, offset)
                 };
             }
             catch (Exception ex)
@@ -231,7 +231,7 @@ namespace FrameBitrateUnlocker
                 return new DllInspectResult
                 {
                     Success = false,
-                    Message = $"DLL Status: Read failed ({ex.Message})"
+                    Message = LanguageManager.Get("DllStatusReadFailed", ex.Message)
                 };
             }
         }
@@ -243,7 +243,7 @@ namespace FrameBitrateUnlocker
                 return new SettingsInspectResult
                 {
                     Success = false,
-                    Message = "Settings Status: File not found."
+                    Message = LanguageManager.Get("SettingsStatusNotFound")
                 };
             }
 
@@ -258,7 +258,7 @@ namespace FrameBitrateUnlocker
                     {
                         Success = true,
                         IsManual = false,
-                        Message = "Settings Status: driver_vrlink section not found (defaults to Auto)."
+                        Message = LanguageManager.Get("SettingsStatusNoSection")
                     };
                 }
 
@@ -271,7 +271,7 @@ namespace FrameBitrateUnlocker
                     {
                         Success = true,
                         IsManual = true,
-                        Message = $"Settings Value: targetBandwidth = {bwMatch.Groups[1].Value} Mbps (Manual cap active)"
+                        Message = LanguageManager.Get("SettingsStatusManual", bwMatch.Groups[1].Value)
                     };
                 }
 
@@ -279,7 +279,7 @@ namespace FrameBitrateUnlocker
                 {
                     Success = true,
                     IsManual = false,
-                    Message = "Settings Value: targetBandwidth = Auto (Uncapped)"
+                    Message = LanguageManager.Get("SettingsStatusAuto")
                 };
             }
             catch (Exception ex)
@@ -287,7 +287,7 @@ namespace FrameBitrateUnlocker
                 return new SettingsInspectResult
                 {
                     Success = false,
-                    Message = $"Settings Status: Read failed ({ex.Message})"
+                    Message = LanguageManager.Get("SettingsStatusReadFailed", ex.Message)
                 };
             }
         }
@@ -299,7 +299,7 @@ namespace FrameBitrateUnlocker
 
             if (offset == -1)
             {
-                throw new InvalidDataException("Target byte pattern not found in driver_vrlink.dll.");
+                throw new InvalidDataException(LanguageManager.Get("ErrPatternNotFound"));
             }
 
             if (createBackup)
@@ -308,11 +308,11 @@ namespace FrameBitrateUnlocker
                 if (!File.Exists(dllBackupPath))
                 {
                     File.Copy(dllPath, dllBackupPath, false);
-                    log?.Invoke($"Created DLL backup: {dllBackupPath}");
+                    log?.Invoke(LanguageManager.Get("LogDllBackupCreated", dllBackupPath));
                 }
                 else
                 {
-                    log?.Invoke("DLL backup (.bak) already exists. Skipped overwrite.");
+                    log?.Invoke(LanguageManager.Get("LogDllBackupExists"));
                 }
             }
 
@@ -322,7 +322,7 @@ namespace FrameBitrateUnlocker
             File.WriteAllBytes(dllPath, data);
 
             string hexString = BitConverter.ToString(newBytes).Replace("-", " ");
-            log?.Invoke($"Patched DLL at 0x{offset:X8} to {targetMbps:0} Mbps ({hexString}).");
+            log?.Invoke(LanguageManager.Get("LogDllPatched", offset, targetMbps, hexString));
         }
 
         public void PatchSettings(string settingsPath, int? targetBandwidth, bool createBackup, Action<string> log)
@@ -333,11 +333,11 @@ namespace FrameBitrateUnlocker
                 if (!File.Exists(backupPath))
                 {
                     File.Copy(settingsPath, backupPath, false);
-                    log?.Invoke($"Created settings backup: {backupPath}");
+                    log?.Invoke(LanguageManager.Get("LogSettingsBackupCreated", backupPath));
                 }
                 else
                 {
-                    log?.Invoke("Settings backup (.bak) already exists. Skipped overwrite.");
+                    log?.Invoke(LanguageManager.Get("LogSettingsBackupExists"));
                 }
             }
 
@@ -349,14 +349,14 @@ namespace FrameBitrateUnlocker
             {
                 if (!targetBandwidth.HasValue)
                 {
-                    log?.Invoke("No driver_vrlink section found; already in Auto mode.");
+                    log?.Invoke(LanguageManager.Get("LogSettingsNoSectionAuto"));
                     return;
                 }
 
                 int lastBrace = content.LastIndexOf('}');
                 if (lastBrace == -1)
                 {
-                    throw new InvalidDataException("Invalid steamvr.vrsettings format: missing closing brace.");
+                    throw new InvalidDataException(LanguageManager.Get("ErrInvalidSettingsFormat"));
                 }
 
                 string beforeLastBrace = content.Substring(0, lastBrace).TrimEnd();
@@ -364,7 +364,7 @@ namespace FrameBitrateUnlocker
                 string newSection = $"{comma}\r\n   \"driver_vrlink\" : {{\r\n      \"targetBandwidth\" : {targetBandwidth.Value}\r\n   }}\r\n";
                 content = beforeLastBrace + newSection + "}";
                 File.WriteAllText(settingsPath, content, new UTF8Encoding(false));
-                log?.Invoke($"Added driver_vrlink section with targetBandwidth = {targetBandwidth.Value}.");
+                log?.Invoke(LanguageManager.Get("LogSettingsSectionAdded", targetBandwidth.Value));
                 return;
             }
 
@@ -386,7 +386,7 @@ namespace FrameBitrateUnlocker
                     + content.Substring(sectionMatch.Index + sectionMatch.Length);
 
                 File.WriteAllText(settingsPath, newContent, new UTF8Encoding(false));
-                log?.Invoke("Removed targetBandwidth from steamvr.vrsettings (restored to Auto).");
+                log?.Invoke(LanguageManager.Get("LogSettingsRemovedAuto"));
             }
             else
             {
@@ -410,7 +410,7 @@ namespace FrameBitrateUnlocker
                     + content.Substring(sectionMatch.Index + sectionMatch.Length);
 
                 File.WriteAllText(settingsPath, newContent, new UTF8Encoding(false));
-                log?.Invoke($"Updated targetBandwidth in steamvr.vrsettings to {targetBandwidth.Value}.");
+                log?.Invoke(LanguageManager.Get("LogSettingsUpdated", targetBandwidth.Value));
             }
         }
 
@@ -424,7 +424,7 @@ namespace FrameBitrateUnlocker
                 if (File.Exists(dllBackup))
                 {
                     File.Copy(dllBackup, dllPath, true);
-                    log?.Invoke("Restored original driver_vrlink.dll from backup.");
+                    log?.Invoke(LanguageManager.Get("LogDllRestored"));
                     restoredAny = true;
                 }
             }
@@ -435,7 +435,7 @@ namespace FrameBitrateUnlocker
                 if (File.Exists(settingsBackup))
                 {
                     File.Copy(settingsBackup, settingsPath, true);
-                    log?.Invoke("Restored original steamvr.vrsettings from backup.");
+                    log?.Invoke(LanguageManager.Get("LogSettingsRestored"));
                     restoredAny = true;
                 }
             }

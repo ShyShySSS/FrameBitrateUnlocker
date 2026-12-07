@@ -12,7 +12,84 @@ namespace FrameBitrateUnlocker
         public MainForm()
         {
             InitializeComponent();
+            InitializeLanguage();
             AutoDetectSteamPaths();
+        }
+
+        private void InitializeLanguage()
+        {
+            LanguageManager.DetectSystemLanguage();
+
+            switch (LanguageManager.CurrentLanguage)
+            {
+                case AppLanguage.Japanese:
+                    {
+                        cmbLanguage.SelectedIndex = 1;
+                        break;
+                    }
+                case AppLanguage.TraditionalChinese:
+                    {
+                        cmbLanguage.SelectedIndex = 2;
+                        break;
+                    }
+                default:
+                    {
+                        cmbLanguage.SelectedIndex = 0;
+                        break;
+                    }
+            }
+
+            ApplyLanguage();
+        }
+
+        private void CmbLanguage_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (cmbLanguage.SelectedIndex)
+            {
+                case 1:
+                    {
+                        LanguageManager.CurrentLanguage = AppLanguage.Japanese;
+                        break;
+                    }
+                case 2:
+                    {
+                        LanguageManager.CurrentLanguage = AppLanguage.TraditionalChinese;
+                        break;
+                    }
+                default:
+                    {
+                        LanguageManager.CurrentLanguage = AppLanguage.English;
+                        break;
+                    }
+            }
+
+            ApplyLanguage();
+        }
+
+        private void ApplyLanguage()
+        {
+            this.Text = LanguageManager.Get("FormTitle");
+            lblLanguage.Text = LanguageManager.Get("LblLanguage");
+            lblDllPath.Text = LanguageManager.Get("LblDllPath");
+            btnBrowseDll.Text = LanguageManager.Get("BtnBrowse");
+            btnAutoDetect.Text = LanguageManager.Get("BtnAutoDetect");
+            grpDllOptions.Text = LanguageManager.Get("GrpDllOptions");
+            rb500M.Text = LanguageManager.Get("Rb500M");
+            rb1G.Text = LanguageManager.Get("Rb1G");
+            rb2G.Text = LanguageManager.Get("Rb2G");
+            lblSettingsPath.Text = LanguageManager.Get("LblSettingsPath");
+            btnBrowseSettings.Text = LanguageManager.Get("BtnBrowse");
+            grpSettingsOptions.Text = LanguageManager.Get("GrpSettingsOptions");
+            chkPatchSettings.Text = LanguageManager.Get("ChkPatchSettings");
+            rbBandwidthAuto.Text = LanguageManager.Get("RbBandwidthAuto");
+            rbBandwidth1000.Text = LanguageManager.Get("RbBandwidth1000");
+            rbBandwidthMatchDll.Text = LanguageManager.Get("RbBandwidthMatchDll");
+            chkAutoBackup.Text = LanguageManager.Get("ChkAutoBackup");
+            btnPatch.Text = LanguageManager.Get("BtnPatch");
+            btnRestore.Text = LanguageManager.Get("BtnRestore");
+
+            RefreshDllStatus();
+            RefreshSettingsStatus();
         }
 
         private void TxtDllPath_TextChanged(object sender, EventArgs e)
@@ -52,8 +129,8 @@ namespace FrameBitrateUnlocker
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "SteamVR Driver (driver_vrlink.dll)|driver_vrlink.dll|DLL Files (*.dll)|*.dll";
-                ofd.Title = "Select driver_vrlink.dll";
+                ofd.Filter = LanguageManager.Get("DialogDllFilter");
+                ofd.Title = LanguageManager.Get("DialogDllTitle");
 
                 if (File.Exists(txtDllPath.Text))
                 {
@@ -71,8 +148,8 @@ namespace FrameBitrateUnlocker
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "SteamVR Settings (steamvr.vrsettings)|steamvr.vrsettings|All Files (*.*)|*.*";
-                ofd.Title = "Select steamvr.vrsettings";
+                ofd.Filter = LanguageManager.Get("DialogSettingsFilter");
+                ofd.Title = LanguageManager.Get("DialogSettingsTitle");
 
                 if (File.Exists(txtSettingsPath.Text))
                 {
@@ -95,21 +172,21 @@ namespace FrameBitrateUnlocker
             if (!string.IsNullOrEmpty(foundDll))
             {
                 txtDllPath.Text = foundDll;
-                Log($"Auto-detected DLL: {foundDll}");
+                Log(LanguageManager.Get("LogAutoDetectedDll", foundDll));
             }
             else
             {
-                Log("Could not auto-detect driver_vrlink.dll. Please browse manually.");
+                Log(LanguageManager.Get("LogAutoDetectDllFail"));
             }
 
             if (!string.IsNullOrEmpty(foundSettings))
             {
                 txtSettingsPath.Text = foundSettings;
-                Log($"Auto-detected settings: {foundSettings}");
+                Log(LanguageManager.Get("LogAutoDetectedSettings", foundSettings));
             }
             else
             {
-                Log("Could not auto-detect steamvr.vrsettings. Please browse manually.");
+                Log(LanguageManager.Get("LogAutoDetectSettingsFail"));
             }
         }
 
@@ -144,7 +221,11 @@ namespace FrameBitrateUnlocker
             string dllPath = txtDllPath.Text.Trim();
             if (!File.Exists(dllPath))
             {
-                MessageBox.Show("Please select a valid driver_vrlink.dll file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    LanguageManager.Get("MsgInvalidDll"),
+                    LanguageManager.Get("TitleError"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 return;
             }
 
@@ -191,21 +272,33 @@ namespace FrameBitrateUnlocker
                     }
                     else
                     {
-                        Log("Skipped settings update: steamvr.vrsettings not found.");
+                        Log(LanguageManager.Get("LogSkippedSettings"));
                     }
                 }
 
-                MessageBox.Show("Patch applied successfully!\nPlease restart SteamVR for changes to take effect.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(
+                    LanguageManager.Get("MsgPatchSuccess"),
+                    LanguageManager.Get("TitleSuccess"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
             catch (IOException ioEx)
             {
-                Log($"Write failed: {ioEx.Message}");
-                MessageBox.Show("Unable to write file. Please make sure SteamVR is completely closed and try again.\n\nDetails: " + ioEx.Message, "File In Use", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Log(LanguageManager.Get("LogWriteFailed", ioEx.Message));
+                MessageBox.Show(
+                    LanguageManager.Get("MsgFileInUseWrite", ioEx.Message),
+                    LanguageManager.Get("TitleFileInUse"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                Log($"Error: {ex.Message}");
-                MessageBox.Show("An error occurred while patching:\n\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Log(LanguageManager.Get("LogError", ex.Message));
+                MessageBox.Show(
+                    LanguageManager.Get("MsgPatchError", ex.Message),
+                    LanguageManager.Get("TitleError"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
@@ -219,22 +312,38 @@ namespace FrameBitrateUnlocker
 
                 if (restored)
                 {
-                    MessageBox.Show("Original files have been restored from .bak backups.", "Restore Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(
+                        LanguageManager.Get("MsgRestoreSuccess"),
+                        LanguageManager.Get("TitleRestoreComplete"),
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                 }
                 else
                 {
-                    MessageBox.Show("No .bak backup files were found.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(
+                        LanguageManager.Get("MsgNoBackups"),
+                        LanguageManager.Get("TitleInfo"),
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                 }
             }
             catch (IOException ioEx)
             {
-                Log($"Restore failed: {ioEx.Message}");
-                MessageBox.Show("Unable to overwrite files. Please close SteamVR first and try again.\n\nDetails: " + ioEx.Message, "File In Use", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Log(LanguageManager.Get("LogRestoreFailed", ioEx.Message));
+                MessageBox.Show(
+                    LanguageManager.Get("MsgFileInUseRestore", ioEx.Message),
+                    LanguageManager.Get("TitleFileInUse"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                Log($"Restore error: {ex.Message}");
-                MessageBox.Show("An error occurred while restoring:\n\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Log(LanguageManager.Get("LogRestoreError", ex.Message));
+                MessageBox.Show(
+                    LanguageManager.Get("MsgRestoreError", ex.Message),
+                    LanguageManager.Get("TitleError"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
     }

@@ -50,9 +50,34 @@
             this.btnPatch = new System.Windows.Forms.Button();
             this.btnRestore = new System.Windows.Forms.Button();
             this.txtLog = new System.Windows.Forms.TextBox();
+            this.lblLanguage = new System.Windows.Forms.Label();
+            this.cmbLanguage = new System.Windows.Forms.ComboBox();
             this.grpDllOptions.SuspendLayout();
             this.grpSettingsOptions.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // lblLanguage
+            // 
+            this.lblLanguage.AutoSize = true;
+            this.lblLanguage.Location = new System.Drawing.Point(418, 10);
+            this.lblLanguage.Name = "lblLanguage";
+            this.lblLanguage.Size = new System.Drawing.Size(66, 17);
+            this.lblLanguage.TabIndex = 15;
+            this.lblLanguage.Text = "Language:";
+            // 
+            // cmbLanguage
+            // 
+            this.cmbLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbLanguage.FormattingEnabled = true;
+            this.cmbLanguage.Items.AddRange(new object[] {
+            "English",
+            "日本語",
+            "繁體中文"});
+            this.cmbLanguage.Location = new System.Drawing.Point(490, 7);
+            this.cmbLanguage.Name = "cmbLanguage";
+            this.cmbLanguage.Size = new System.Drawing.Size(118, 25);
+            this.cmbLanguage.TabIndex = 16;
+            this.cmbLanguage.SelectedIndexChanged += new System.EventHandler(this.CmbLanguage_SelectedIndexChanged);
             // 
             // lblDllPath
             // 
@@ -289,6 +314,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(624, 571);
+            this.Controls.Add(this.lblLanguage);
+            this.Controls.Add(this.cmbLanguage);
             this.Controls.Add(this.lblDllPath);
             this.Controls.Add(this.txtDllPath);
             this.Controls.Add(this.btnBrowseDll);
@@ -316,11 +343,12 @@
             this.grpSettingsOptions.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
 
+        private System.Windows.Forms.Label lblLanguage;
+        private System.Windows.Forms.ComboBox cmbLanguage;
         private System.Windows.Forms.Label lblDllPath;
         private System.Windows.Forms.TextBox txtDllPath;
         private System.Windows.Forms.Button btnBrowseDll;

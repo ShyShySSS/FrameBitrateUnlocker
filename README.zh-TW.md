@@ -6,14 +6,14 @@
 
 <img width="375" alt="image" src="https://github.com/user-attachments/assets/6136e383-ac04-47d6-ae1c-4e915ff01b9f" />
 
-## 功能特色
+## 功能
 
 - **自動偵測路徑**：自動尋找 `driver_vrlink.dll`（支援自訂的 Steam 收藏庫資料夾）與 `steamvr.vrsettings`。
 - **位元率上限修補**：將 Steam Link 驅動程式的整體位元率上限調整為 **500 Mbps**、**1 Gbps** 或 **2 Gbps**。
 - **設定檔同步更新**：同步更新 `steamvr.vrsettings` 中的 `targetBandwidth`，支援設為 **Auto**（移除手動上限）、**1000**，或與所選的 DLL 位元率同步。
 - **安全備份與還原**：修改檔案前自動建立 `.bak` 備份檔（不會覆蓋既有的原始備份），並支援一鍵還原。
 
-## 效果比較
+## 測試效果
 
 **測試環境：**
 - **硬體規格**：AMD Ryzen 7 9800X3D + NVIDIA GeForce RTX 5080

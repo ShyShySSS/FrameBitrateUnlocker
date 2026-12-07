@@ -1,4 +1,4 @@
-# Frame Driver Rate Modifier
+# Frame Bitrate Unlocker
 
 A simple Windows utility for unlocking the bitrate ceiling of SteamVR's Steam Link.
 
